@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Creative Habitat — Gessika Olivieri · Lola Lab Studio</title>
+<meta name="description" content="From one floor plan to a walkthrough film. An independent architecture sample by Gessika Olivieri, Lola Lab Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap">
+<style>
+  :root{
+    --bg:#0b0b0b; --ink:#f4f1ea; --mute:#9a968e; --line:#2a2826;
+    --sage:#8FA58A; --rose:#C99A8E; --oak:#B98E5E; --ivory:#EDE6DA;
+    --pad:clamp(20px,5vw,88px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-snap-type:y mandatory;scroll-behavior:smooth;background:var(--bg)}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.45}
+  a{color:inherit}
+  section{min-height:100vh;min-height:100svh;scroll-snap-align:start;position:relative;padding:calc(var(--pad)*0.9) var(--pad) calc(var(--pad)*1.1);display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,2.6vh,32px)}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+  h1{font-size:clamp(44px,8vw,120px);font-weight:600;letter-spacing:-.035em;line-height:.95}
+  h2{font-size:clamp(28px,3.8vw,56px);font-weight:600;letter-spacing:-.025em;line-height:1.02;max-width:20ch}
+  .lede{font-size:clamp(16px,1.35vw,20px);color:#d9d5cc;max-width:58ch}
+  .small{font-size:13px;color:var(--mute);max-width:90ch}
+  figure{margin:0}
+  figcaption{font-size:12.5px;color:var(--mute);margin-top:8px}
+  img,video{display:block;width:100%;height:auto;border-radius:3px}
+  .foot{position:absolute;left:var(--pad);right:var(--pad);bottom:18px;display:flex;justify-content:space-between;font-size:12px;color:#6d6a64;pointer-events:none}
+  .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:34px;height:34px;opacity:.7;animation:bob 2.2s ease-in-out infinite;cursor:pointer;border:0;background:none;color:var(--ink)}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+
+  /* 1 · hero */
+  #top{padding:0;justify-content:flex-end}
+  #top video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+  #top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.15) 30%,rgba(11,11,11,.85) 100%)}
+  .hero{position:relative;z-index:1;padding:0 var(--pad) calc(var(--pad)*1.3);display:flex;flex-direction:column;gap:18px}
+  .hero .lede{color:var(--ink)}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .btn{display:inline-block;padding:12px 20px;border-radius:999px;border:1px solid rgba(244,241,234,.55);text-decoration:none;font-size:14px;font-weight:500;backdrop-filter:blur(6px);background:rgba(11,11,11,.25)}
+  .btn.solid{background:var(--ink);color:#0b0b0b;border-color:var(--ink)}
+
+  /* layouts */
+  .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,72px);align-items:center}
+  .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,22px)}
+  .flow figure{position:relative}
+  .flow .n{font-size:12px;letter-spacing:.18em;color:var(--mute);margin-bottom:8px;display:block}
+  .flow .frame{aspect-ratio:16/10;overflow:hidden;border-radius:3px;background:#151515}
+  .flow .frame img{width:100%;height:100%;object-fit:cover;border-radius:0}
+  .flow .frame.contain{background:#fff}
+  .flow .frame.contain img{object-fit:contain}
+  .flow h3{font-size:16px;font-weight:600;margin-top:12px}
+  .flow p{font-size:13.5px;color:#bdb8ae;margin-top:4px}
+  .flow figure:not(:last-child)::after{content:"→";position:absolute;right:calc(-1 * clamp(10px,1.4vw,22px) + 1px);top:calc(1.6em + 30%);transform:translateX(50%);color:var(--mute);font-size:18px}
+
+  .swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,26px)}
+  .sw .chip{aspect-ratio:4/3;border-radius:3px}
+  .sw h3{font-size:16px;font-weight:600;margin-top:12px}
+  .sw .hex{font-size:11.5px;color:var(--mute);letter-spacing:.08em}
+  .sw p{font-size:13.5px;color:#bdb8ae;margin-top:6px}
+
+  .grid6{max-width:min(100%,128vh);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+  .grid6 figure{position:relative}
+  .grid6 img{aspect-ratio:16/9;object-fit:cover}
+  .grid6 figcaption{position:absolute;left:10px;bottom:8px;margin:0;color:#fff;font-size:12px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+
+  .judge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+  .judge .tag{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:4px 8px;border-radius:2px;margin-bottom:8px}
+  .tag.bad{background:#3a1f1c;color:#e8a59a}.tag.good{background:#1e2a1d;color:#a9c3a3}
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,32px);border-top:1px solid var(--line);padding-top:18px}
+  .steps b{display:block;font-size:15px;margin-bottom:4px}
+  .steps p{font-size:13.5px;color:#bdb8ae}
+
+  #film video{max-height:72vh;width:auto;max-width:100%;margin:0 auto;background:#000}
+  .filmmeta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:baseline}
+
+  .who{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,72px);align-items:center}
+  .who img{filter:grayscale(1);max-height:72vh;object-fit:cover}
+  .who .name{font-size:clamp(34px,4.2vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1}
+  .who .role{color:var(--mute);margin-top:8px;font-size:15px}
+  .who ul{list-style:none;display:grid;gap:10px;margin-top:22px}
+  .who li{font-size:clamp(14.5px,1.12vw,17px);color:#d9d5cc;padding-left:16px;position:relative}
+  .who li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1px;background:var(--mute)}
+  .contact{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;font-size:14px}
+  .contact a{text-decoration:none;border-bottom:1px solid #5a5650;padding-bottom:2px}
+  .fine{font-size:11.5px;color:#77736c;max-width:110ch;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+
+  @media (max-width:900px){
+    html{scroll-snap-type:y proximity}
+    .split,.who{grid-template-columns:1fr}
+    .flow,.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .flow figure::after{display:none}
+    .grid6{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .judge,.steps{grid-template-columns:1fr}
+    .who img{max-height:46vh}
+    section{padding-bottom:64px}
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 · Hero: teaser loop (stop-scroll), full film is at the end -->
+<section id="top">
+  <video src="teaser.mp4" poster="room2.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="hero">
+    <span class="eyebrow">An architecture sample · Gessika Olivieri</span>
+    <h1>The Creative<br>Habitat</h1>
+    <p class="lede">From one floor plan to a walkthrough film: how I use AI in an architectural workflow without letting it invent the building.</p>
+    <div class="btns">
+      <a class="btn solid" href="#film">Watch the film ↓</a>
+      <a class="btn" href="#plan">See how it was made</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Starting point -->
+<section id="plan">
+  <div class="split">
+    <div style="display:grid;gap:20px">
+      <span class="eyebrow">01 · The starting point</span>
+      <h2>One floor plan, followed room by room.</h2>
+      <p class="lede">A 2D plan and a written brief for a fictional London workplace. The plan fixed the rooms, doors and circulation. Furniture, colour and light were art-directed, room by room.</p>
+    </div>
+    <figure>
+      <div style="background:#fff;border-radius:3px;padding:clamp(10px,2vw,28px)"><img src="plan.png" alt="Office floor plan: reception, lounge and kitchen, conference room, open workspace, private offices"></div>
+      <figcaption>Plan adapted from a RoomSketcher sample floor plan.</figcaption>
+    </figure>
+  </div>
+  <div class="foot"><span>Lola Lab Studio</span><span>01</span></div>
+</section>
+
+<!-- 3 · Workflow -->
+<section id="workflow">
+  <span class="eyebrow">02 · The workflow</span>
+  <h2>Plan, model, rooms, film.</h2>
+  <div class="flow">
+    <figure><span class="n">01</span><div class="frame contain"><img src="plan.png" alt="Floor plan"></div><h3>Plan</h3><p>The source of truth. Every later step is checked back against it.</p></figure>
+    <figure><span class="n">02</span><div class="frame"><video src="model3d.mp4" poster="model3d.jpg" autoplay muted loop playsinline aria-label="3D model generated from the plan, rotating" style="width:100%;height:100%;object-fit:cover;border-radius:0"></video></div><h3>3D model</h3><p>Built from the plan in Higgsfield Property Studio: the spatial reference for every shot.</p></figure>
+    <figure><span class="n">03</span><div class="frame"><img src="still.jpg" alt="Art-directed still of the lounge"></div><h3>Room stills</h3><p>One art-directed image per view. Stills that broke the plan were redone before any video.</p></figure>
+    <figure><span class="n">04</span><div class="frame"><img src="poster.jpg" alt="Frame from the final film"></div><h3>Film</h3><p>Camera moves between the stills, then edit, colour, voice and QA by hand.</p></figure>
+  </div>
+  <p class="small">One sample of the Lola Lab method, the same five-phase pipeline I run on every project. It can be refined further, or mixed with 3D, photography and live action.</p>
+  <div class="foot"><span>Lola Lab Studio</span><span>02</span></div>
+</section>
+
+<!-- 4 · Design intent -->
+<section id="intent">
+  <span class="eyebrow">03 · Design intent</span>
+  <h2>Colour chosen for how people feel in the space.</h2>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:var(--sage)"></div><h3>Sage</h3><span class="hex">#8FA58A</span><p>Work and dining zones. Biophilic green linked to calm and attention recovery; the wood element in feng shui, for growth.</p></div>
+    <div class="sw"><div class="chip" style="background:var(--rose)"></div><h3>Dusty rose</h3><span class="hex">#C99A8E</span><p>The social heart: lounge wall and sofas. Warmth without agitation; a low-saturation fire element.</p></div>
+    <div class="sw"><div class="chip" style="background:var(--oak)"></div><h3>Oak</h3><span class="hex">#B98E5E</span><p>Ceilings, island, tables. Natural material and visual rhythm; wood again, tying the rooms together.</p></div>
+    <div class="sw"><div class="chip" style="background:var(--ivory)"></div><h3>Warm ivory</h3><span class="hex">#EDE6DA</span><p>Walls. High light reflectance keeps daylight deep in the plan; the metal element, for clarity.</p></div>
+  </div>
+  <p class="small">Creative criteria informed by neuroarchitecture research and feng shui principles. I am not an architect and no architect reviewed this design: it is a demonstration of a possible project.</p>
+  <div class="foot"><span>Lola Lab Studio</span><span>03</span></div>
+</section>
+
+<!-- 5 · Consistency test -->
+<section id="consistency">
+  <span class="eyebrow">04 · Consistency test</span>
+  <h2>Six spaces, one material language.</h2>
+  <p class="lede">The hardest thing for AI video is staying the same building from one room to the next. Same oak, same sage, same daylight: every frame checked against the plan.</p>
+  <div class="grid6">
+    <figure><img src="room1.jpg" alt="Reception"><figcaption>Reception</figcaption></figure>
+    <figure><img src="room2.jpg" alt="Lounge and kitchen"><figcaption>Lounge and kitchen</figcaption></figure>
+    <figure><img src="room3.jpg" alt="Games corner"><figcaption>Games corner</figcaption></figure>
+    <figure><img src="room4.jpg" alt="Conference room"><figcaption>Conference room</figcaption></figure>
+    <figure><img src="room5.jpg" alt="Open workspace"><figcaption>Open workspace</figcaption></figure>
+    <figure><img src="room6.jpg" alt="Manager's office"><figcaption>Manager's office</figcaption></figure>
+  </div>
+  <div class="foot"><span>Lola Lab Studio</span><span>04</span></div>
+</section>
+
+<!-- 6 · Judgement -->
+<section id="judgement">
+  <span class="eyebrow">05 · Judgement</span>
+  <h2>Knowing when to fix it, and what the fix costs.</h2>
+  <div class="judge">
+    <figure><span class="tag bad">First take</span><img src="err_morph_a.jpg" alt="First take: dining table in the lounge"><figcaption>The plan puts a billiard table here. The AI drew a dining table…</figcaption></figure>
+    <figure><span class="tag bad">First take</span><img src="err_morph_b.jpg" alt="First take: table morphs mid-shot"><figcaption>…then changed it mid-shot.</figcaption></figure>
+    <figure><span class="tag good">Fixed</span><img src="fixed_morph.jpg" alt="Regenerated shot matching the plan"><figcaption>Only that segment regenerated, start and end frames locked, camera path matched.</figcaption></figure>
+  </div>
+  <div class="steps">
+    <div><b>Audit</b><p>Every second of the cut checked against the plan, with the exact timecode of each issue.</p></div>
+    <div><b>Decide</b><p>Camera through a wall: a dissolve, at no cost. Furniture that changes: regenerate. Background drift: accepted on purpose.</p></div>
+    <div><b>Fix</b><p>Only what breaks the plan, with the credit cost known before anything is generated.</p></div>
+  </div>
+  <div class="foot"><span>Lola Lab Studio</span><span>05</span></div>
+</section>
+
+<!-- 7 · Film -->
+<section id="film">
+  <span class="eyebrow">06 · The film</span>
+  <video src="film.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+  <div class="filmmeta">
+    <p class="small">82 seconds · AI-generated British English narration (Higgsfield) · Higgsfield for stills, video, voice and AI upscaling; edit, colour and QA by hand.</p>
+    <!-- 4K link: add when the film is published (Vimeo / YouTube unlisted) -->
+  </div>
+  <div class="foot"><span>Lola Lab Studio</span><span>06</span></div>
+</section>
+
+<!-- 8 · Who is Gessika -->
+<section id="gessika">
+  <div class="who">
+    <figure><img src="portrait.jpg" alt="Portrait of Gessika Olivieri"><figcaption>AI-assisted portrait.</figcaption></figure>
+    <div>
+      <span class="eyebrow">Who is Gessika?</span>
+      <p class="name" style="margin-top:14px">Gessika Olivieri</p>
+      <p class="role">Head of AI &amp; Creative Director · Founder, Lola Lab Studio</p>
+      <ul>
+        <li>Advertising graduate, 23 years in advertising and production. Integrated Producer on Ford at VML (WPP), with team-level Cannes Lions and Awwwards recognition.</li>
+        <li>Founder of Lola Lab Studio and author of its five-phase AI production method: direction, design system, execution map, generation, assembly.</li>
+        <li>Currently running the AI production and QA workflow for an architecture and interior design practice in Lisbon.</li>
+        <li>Also trains frontier multimodal AI models, which is where I learnt exactly where AI holds up and where it quietly breaks.</li>
+        <li>Brazilian and Italian, based in Lisbon. Open to London or Manchester.</li>
+      </ul>
+      <div class="contact">
+        <a href="mailto:hello@lolalabstudio.com">hello@lolalabstudio.com</a>
+        <a href="https://www.linkedin.com/in/gessikaolivieri" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.lolalabstudio.com" target="_blank" rel="noopener">lolalabstudio.com</a>
+        <a href="https://www.instagram.com/lolalabstudio/" target="_blank" rel="noopener">Instagram @lolalabstudio</a>
+      </div>
+      <p class="fine">The Creative Habitat is an independent, self-initiated demonstration of a possible project. Lola Lab Studio is not an architectural practice and no architect reviewed the design. Floor plan adapted from a RoomSketcher sample. Not commissioned, reviewed or endorsed by any practice. Images and film generated with AI and directed by hand.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // keyboard: arrows / page keys move one screen
+  const secs=[...document.querySelectorAll('section')];
+  function cur(){let y=scrollY+innerHeight/3;let i=0;secs.forEach((s,k)=>{if(s.offsetTop<=y)i=k});return i}
+  addEventListener('keydown',e=>{
+    if(e.target.closest('video'))return;
+    const d={ArrowDown:1,PageDown:1,' ':1,ArrowUp:-1,PageUp:-1}[e.key];
+    if(!d)return; e.preventDefault();
+    const n=Math.max(0,Math.min(secs.length-1,cur()+d)); secs[n].scrollIntoView({behavior:'smooth'});
+  });
+  // scroll hint on every screen but the last
+  secs.slice(0,-1).forEach((s,k)=>{const b=document.createElement('button');b.className='hint';b.setAttribute('aria-label','Next');
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>';
+    b.onclick=()=>secs[k+1].scrollIntoView({behavior:'smooth'}); s.appendChild(b)});
+  // pause the film when it scrolls out of view
+  const film=document.querySelector('#film video');
+  new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting&&!film.paused)film.pause()}),{threshold:.2}).observe(film);
+</script>
+</body>
+</html>
